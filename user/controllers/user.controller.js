@@ -49,7 +49,7 @@ module.exports.login = async (req, res) => {
         const token = user.generateAuthToken()
         res.cookie('token', token, { httpOnly: true })
 
-        return res.status(200).json({ message: 'login successful' })
+        return res.status(200).json({ message: 'login successful' , token })
     } catch (err) {
         return res.status(500).json({ message: err.message })
     }
