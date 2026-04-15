@@ -16,6 +16,12 @@ app.use(express.urlencoded({ extended: true }))
 
 rabbitMq.connect()
 
+rabbitMq.subscribeToQueue('new-ride', (message) => {
+	console.log('captain-service received new-ride event:', message)
+}).catch((error) => {
+	console.error('captain-service consumer setup failed:', error.message)
+})
+
 
 app.use('/', captainRoutes)
 

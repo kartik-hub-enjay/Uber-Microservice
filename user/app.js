@@ -17,6 +17,12 @@ app.use(express.json())
 app.use(express.urlencoded({extended:true}))
 rabbitMq.connect()
 
+rabbitMq.subscribeToQueue('ride-accepted', (message) => {
+	console.log('user-service received ride-accepted event:', message)
+}).catch((error) => {
+	console.error('user-service consumer setup failed:', error.message)
+})
+
 
 app.use('/',userRoutes)
 

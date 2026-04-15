@@ -79,11 +79,17 @@ module.exports.getProfile = async (req, res) => {
 
 module.exports.toggleAvailability = async (req,res)=>{
     try{
-        const captainc= await captainModel.findById(req.captain._id);
+        const captain = await captainModel.findById(req.captain._id)
+
+        if (!captain) {
+            return res.status(404).json({ message: 'captain not found' })
+        }
+
         captain.isAvailable = !captain.isAvailable
         await captain.save()
-        res.send(captain)
+
+        return res.status(200).json(captain)
     }catch(err){
-        res.status(500).json({message:err.message})
+        return res.status(500).json({message:err.message})
     }
 }
