@@ -293,29 +293,4 @@ cd ride
 node server.js
 ```
 
-## 10. Migration Notes and Current Gaps
 
-This repository is intentionally a partial migration slice. It already demonstrates the core microservice split and async messaging foundation.
-
-Known implementation gaps you can treat as next milestones:
-
-- Long-poll endpoint lifecycle is not implemented yet (held request/timeout/reconnect contract).
-- Event consumers are currently minimal (logging handlers) and should be extended into concrete notification/matching side effects.
-
-## 11. Suggested Next Steps
-
-1. Expand RabbitMQ consumers from logging to business actions (captain matching, rider notifications).
-2. Add long-poll endpoint for ride status updates.
-3. Add centralized logging and correlation IDs across services.
-4. Add API contract tests and integration tests (gateway + services + RabbitMQ).
-
-## 12. Summary
-
-You have successfully moved the core Uber-like backend concerns from monolith style toward a **microservice-first foundation**:
-
-- Independent domain services
-- Gateway routing
-- JWT-protected boundaries
-- Event-driven ride workflow using RabbitMQ
-
-From here, long polling (or WebSockets later) plus consumer wiring will complete the near real-time ride experience while keeping your architecture clean, scalable, and production-aligned.
