@@ -16,6 +16,8 @@
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.4.1",
-    "morgan": "^1.10.1"
+    "morgan": "^1.10.1",
+    "amqplib": "^0.10.5",
+    "axios": "^1.7.8"
   }
 }
